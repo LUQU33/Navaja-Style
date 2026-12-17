@@ -1,0 +1,56 @@
+@url=http://localhost:3000/api
+
+# Requisito: el cliente de prueba (se crea con test-auth.http).
+
+### Login correcto
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente-test@gmail.com",
+    "password": "123456"
+}
+
+### Token
+@token = {{login.response.body.data.token}}
+
+### Obtener mis direcciones
+GET {{url}}/usuarios/me/direcciones
+Authorization: Bearer {{token}}
+
+### Crear direccion
+# @name crearDireccion
+POST {{url}}/usuarios/me/direcciones
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "calle": "Calle Prueba 3",
+    "numero": "12345",
+    "ciudad": "Ciudad Prueba 3",
+    "provincia": "Provincia Prueba 3",
+    "codigo_postal": "1003"
+}
+
+### Actualizar direccion
+PUT {{url}}/usuarios/me/direcciones/3
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "calle": "Calle Actualizada 2"
+}
+
+### Marcar direccion como principal
+PUT {{url}}/usuarios/me/direcciones/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "es_principal": true
+}
+
+### Eliminar direccion
+DELETE {{url}}/usuarios/me/direcciones/4
+Authorization: Bearer {{token}}

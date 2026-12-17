@@ -22,9 +22,10 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-    "producto_id": 1,
-    "color_id": 3,
-    "talle_id": 3
+    "producto_id": 9,
+    "color_id": 7,
+    "talle_id": 8,
+    "stock": 10
 }
 
 ### Obtener variante por id
@@ -32,14 +33,15 @@ GET {{url}}/variantes/4
 Authorization: Bearer {{token}}
 
 ### Actualizar variante
-PUT {{url}}/variantes/4
+PUT {{url}}/variantes/5
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
     "producto_id": 1,
     "color_id": 3,
-    "talle_id": 2
+    "talle_id": 3,
+    "stock": 10
 }
 
 ### Eliminar variante

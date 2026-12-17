@@ -1,0 +1,61 @@
+@url=http://localhost:3000/api
+
+# Requisitos: el cliente de prueba (se crea con test-auth.http) y variantes con stock
+# (las variantes 5 y 12 son las de la base de desarrollo; cambiá los ids según tus datos).
+
+### Login correcto
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente-test@gmail.com",
+    "password": "123456"
+}
+
+### Token
+@token = {{login.response.body.data.token}}
+
+### Obtener mi carrito
+GET {{url}}/carrito
+Authorization: Bearer {{token}}
+
+### Agregar producto al carrito
+POST {{url}}/carrito/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "variante_id": 5,
+    "cantidad": 2
+}
+
+### Agregar otra variante al carrito
+POST {{url}}/carrito/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "variante_id": 12,
+    "cantidad": 1
+}
+
+### Id de un item del carrito (copiarlo de data.items[].id de la respuesta anterior)
+@itemId = 1
+
+### Actualizar cantidad de un item
+PUT {{url}}/carrito/items/{{itemId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "cantidad": 3
+}
+
+### Quitar un item del carrito
+DELETE {{url}}/carrito/items/{{itemId}}
+Authorization: Bearer {{token}}
+
+### Vaciar el carrito
+DELETE {{url}}/carrito
+Authorization: Bearer {{token}}

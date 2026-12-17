@@ -29,9 +29,9 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-    "nombre": "Producto de prueba",
-    "precio": 15000,
-    "categoria_id": 1
+    "nombre": "Campera de jean",
+    "precio": 105000,
+    "categoria_id": 5
 }
 
 ### Catálogo público: detalle con variantes

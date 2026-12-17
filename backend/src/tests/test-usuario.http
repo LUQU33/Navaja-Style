@@ -1,0 +1,30 @@
+@url=http://localhost:3000/api
+
+# Requisito: el cliente de prueba (se crea con test-auth.http).
+
+### Login correcto
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente-test@gmail.com",
+    "password": "123456"
+}
+
+### Token
+@token = {{login.response.body.data.token}}
+
+### Obtener mi perfil
+GET {{url}}/usuarios/me
+Authorization: Bearer {{token}}
+
+### Actualizar mi perfil
+PUT {{url}}/usuarios/me
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cliente",
+    "telefono": "3814000002"
+}

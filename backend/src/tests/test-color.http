@@ -22,7 +22,8 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-    "nombre": "Color de prueba"
+    "nombre": "Gris",
+    "hex": "#808080"
 }
 
 ### Obtener color por id

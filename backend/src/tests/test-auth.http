@@ -1,0 +1,45 @@
+@url=http://localhost:3000/api
+
+# Este archivo crea el cliente de prueba (cliente-test@gmail.com, clave 123456) que usan
+# test-usuario, test-direccion y test-carrito. Si ya existe, el registro da 409.
+
+### Registrar cliente
+POST {{url}}/auth/register
+Content-Type: application/json
+
+{
+    "nombre": "Cliente",
+    "apellido": "Prueba",
+    "email": "cliente-test@gmail.com",
+    "password": "123456",
+    "telefono": "3814000001"
+}
+
+### Login correcto
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente-test@gmail.com",
+    "password": "123456"
+}
+
+### Token
+@token = {{login.response.body.data.token}}
+
+### Login con contraseña incorrecta (401)
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente-test@gmail.com",
+    "password": "incorrecta"
+}
+
+### Ruta protegida sin token (401)
+GET {{url}}/usuarios/me
+
+### Ruta protegida con token (200)
+GET {{url}}/usuarios/me
+Authorization: Bearer {{token}}
