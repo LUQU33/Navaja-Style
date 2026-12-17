@@ -1,0 +1,91 @@
+@url=http://localhost:3000/api
+
+# Requisitos: un cliente, un método de pago activo y variantes con stock (cambiá los ids según tu base).
+# OJO: el checkout descuenta stock y crea una orden que no se puede borrar (es registro contable).
+
+### Login correcto
+# @name login
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente-test@gmail.com",
+    "password": "123456"
+}
+
+### Token
+@token = {{login.response.body.data.token}}
+
+### Crear direccion
+# @name crearDireccion
+POST {{url}}/usuarios/me/direcciones
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "calle": "Av. Siempre Viva",
+    "numero": "742",
+    "ciudad": "San Miguel de Tucumán",
+    "provincia": "Tucumán",
+    "codigo_postal": "4000"
+}
+
+### Id de la direccion
+@direccionId = {{crearDireccion.response.body.data.id}}
+
+### Obtener metodos de pago (elegir uno con activo = 1 y poner su id en @metodoId)
+GET {{url}}/metodos-pago
+
+@metodoId = 2
+
+### Agregar producto al carrito
+POST {{url}}/carrito/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "variante_id": 5,
+    "cantidad": 2
+}
+
+### Agregar otra variante al carrito
+POST {{url}}/carrito/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "variante_id": 12,
+    "cantidad": 1
+}
+
+### Crear orden (checkout y pago: la orden nace pagada y el carrito queda vacio)
+# @name crearOrden
+POST {{url}}/ordenes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "direccion_id": 2,
+    "metodo_id": 2
+}
+
+### Id de la orden creada
+@ordenId = {{crearOrden.response.body.data.id}}
+
+### Obtener mis ordenes
+GET {{url}}/ordenes
+Authorization: Bearer {{token}}
+
+### Obtener orden por id
+GET {{url}}/ordenes/{{ordenId}}
+Authorization: Bearer {{token}}
+
+### Crear orden con el carrito vacio (400)
+POST {{url}}/ordenes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "direccion_id": {{direccionId}},
+    "metodo_id": {{metodoId}}
+}
