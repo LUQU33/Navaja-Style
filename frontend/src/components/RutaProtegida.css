@@ -1,0 +1,26 @@
+.navaja-aviso {
+  --bg: #131313;
+  --steel-100: #f2f2ef;
+  --steel-300: #cdd1d6;
+  --ember-bright: #c65a44;
+
+  background: var(--bg);
+  color: var(--steel-300);
+  font-family: 'Inter', sans-serif;
+  min-height: 70vh;
+  padding: 96px 32px;
+  text-align: center;
+}
+.navaja-aviso h1 {
+  color: var(--steel-100);
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+.navaja-aviso p { margin: 0 0 20px; }
+.navaja-aviso a {
+  color: var(--ember-bright);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

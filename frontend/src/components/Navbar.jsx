@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { useEffect, useState, useRef } from "react";
 import { listarCategorias } from "../api/categorias";
 import "./Navbar.css";
@@ -8,6 +9,7 @@ export default function Navbar({
   onSearch = () => {},
 }) {
   const { count: cartCount } = useCart();
+  const { usuario, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -91,12 +93,22 @@ export default function Navbar({
             </svg>
           </button>
 
-          <Link to="/login" className="icon-btn" aria-label="Mi cuenta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="8" r="3.4" />
-              <path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4" />
-            </svg>
-          </Link>
+          {usuario ? (
+            <>
+              <span className="user-name">{usuario.nombre}</span>
+              {usuario.rol === "admin" && (
+                <Link to="/admin" className="text-btn">Admin</Link>
+              )}
+              <button className="text-btn" onClick={logout}>Salir</button>
+            </>
+          ) : (
+            <Link to="/login" className="icon-btn" aria-label="Mi cuenta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="8" r="3.4" />
+                <path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4" />
+              </svg>
+            </Link>
+          )}
 
           <button className="icon-btn" aria-label="Carrito">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
